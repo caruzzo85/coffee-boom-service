@@ -5,7 +5,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Встановлення вендингових автоматів у Києві | Coffee-Boom Сервіс',
-  description: 'Встановлення вендингових автоматів у Києві. Установка кофейных автоматов в Киеве',
+  description: 'Підберіть кавовий автомат для свого бізнесу в Києві. Дізнайтеся про встановлення, постачання інгредієнтів і обслуговування вендингового обладнання.',
+  alternates: { canonical: '/vstanovlennia-vendyngovyh-avtomativ' },
 }
 
 
@@ -22,9 +23,7 @@ export default async function ArticlePage() {
           <div className="mt-10">
 
             <div className="mb-4 md:mb-0 w-full max-w-screen-lg mx-auto relative">
-              <h2 className="text-4xl font-semibold text-gray-100 leading-tight bg-white">
-                Встановлення вендингових автоматів у Києві
-              </h2>
+              <h1 className="text-4xl font-semibold text-slate-900 leading-tight bg-white">Встановлення вендингових автоматів у Києві</h1>
             </div>
 
 
@@ -32,7 +31,7 @@ export default async function ArticlePage() {
               <div className='inline-block float-right'>
                 <Image src={"/images/saeco.webp"} alt='' width={200} height={200} />
               </div>
-              <h1>Service Coffee Boom: Першокласні кавові та вендінгові автомати для вашого бізнесу!</h1>
+              <h2>Service Coffee Boom: Першокласні кавові та вендінгові автомати для вашого бізнесу!</h2>
               <section className='pb-6'>
                 <h2>Наберіться енергії та збільште прибуток свого бізнесу!</h2>
                 <p>Ми спеціалізуємося на наданні інноваційних рішень для вашого бізнесу, допомагаючи вам розширити асортимент продукції, покращити обслуговування клієнтів та збільшити прибутковість вашого підприємства.</p>

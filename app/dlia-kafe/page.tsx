@@ -3,8 +3,9 @@ import ContactsPopup from '../components/Navbar/ContactsPopup';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Встановлення кавомашин у Києві',
-  description: 'Встановлення кавомашин у Києві. Установка кофемашин в Киеве.',
+  title: 'Кавовий куточок під ключ для кафе й офісів у Києві | Coffee-Boom Сервіс',
+  description: 'Як облаштувати кавовий куточок у кафе чи офісі. Підбір кавомашини, встановлення обладнання, постачання кави та сервіс у Києві.',
+  alternates: { canonical: '/dlia-kafe' },
 }
 
 export default async function ArticlePage() {
@@ -20,9 +21,7 @@ export default async function ArticlePage() {
           <div className="mt-10">
 
             <div className="mb-4 md:mb-0 w-full max-w-screen-lg mx-auto relative">
-              <h2 className="text-4xl font-semibold text-gray-100 leading-tight bg-white">
-              Кавовий куточок під ключ — це просто!
-              </h2>
+              <h1 className="text-4xl font-semibold text-slate-900 leading-tight bg-white">Кавовий куточок під ключ для кафе й офісів у Києві</h1>
             </div>
 
 

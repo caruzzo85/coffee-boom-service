@@ -23,9 +23,9 @@ const Slide = ({ buttonFirstText, buttonSecondText, title, imageSrc, link }: Sli
              */}
           </div>
           <div className="py-3 text-center lg:text-start max-w-2xl">
-            <h1 className="text-4xl sm:text-65xl font-bold text-darkpurple text-center">
+            <h2 className="text-4xl sm:text-65xl font-bold text-darkpurple text-center">
               {title}
-            </h1>
+            </h2>
           </div>
           <div className="my-7 text-center lg:text-start">
             <Link href={link as string} className="btn text-sm md:text-xl font-semibold hover:shadow-xl bg-green text-white py-3 px-6 md:py-5 md:px-14 rounded-full hover:bg-darkgreen">

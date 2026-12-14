@@ -1,74 +1,39 @@
-import prisma from '@/app/db';
-import BrandList from '../brandlist';
+import { cache } from 'react'
 import { notFound } from 'next/navigation'
-import type { Metadata, ResolvingMetadata } from 'next'
-import Join from '@/app/components/Joinus';
+import type { Metadata } from 'next'
+import prisma from '@/app/db'
+import RepairContent from '../repair-content'
 
-interface RepairProps {
-  params: Promise<{ slug: string }>;
-}
+export const dynamic = 'force-dynamic'
 
-const fetchRepair = async (slugText: string) => {
-  const repair = await prisma.repairdevice.findUnique({
-    where: {
-      slug: slugText
-    }
-  })
+type RepairProps = { params: Promise<{ slug: string }> }
 
-  return repair;
-}
-
-export default async function RepairPage({params}: RepairProps) {
-
-  const repair = await fetchRepair((await params).slug)
-  const text = repair?.text
-
-
-  if (typeof text === 'string' && text.length > 0) {
-
-  return (
-<>
-
-      <main className="relative flex flex-col justify-center bg-white overflow-hidden">
-      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 py-24">
-  
-      <div className="px-6 py-10 mx-auto">
-      <BrandList/>
-  
-  <div className="mt-10">
-   
-  <div className="px-4 lg:px-0 mt-12 text-gray-700 max-w-screen-lg mx-auto text-lg leading-relaxed">
-    <div dangerouslySetInnerHTML={{ __html: text}}/>
-  </div>
-  </div>
-  <Join/>
-    </div>
-  
-      </div>
-    </main>
-  
-  </>
-  );
-  } else {
-    return(notFound() )
-  }
-}
-
-
- 
-export async function generateMetadata(
-  {params}: RepairProps,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  // read route params
-  const repair = await fetchRepair((await params).slug)
-  
- 
- 
+const fetchRepair = cache(async (slug: string) => {
+  const repair = await prisma.repairdevice.findUnique({ where: { slug } })
+  if (!repair?.text?.trim()) notFound()
   return {
-    title: repair?.title,
-    description: repair?.description,
-    keywords: repair?. keywords
+    text: repair.text,
+    heading: repair.title?.trim() || `Ремонт кавоварок ${slug} у Києві`,
+    description: repair.description?.trim(),
+    keywords: repair.keywords,
+  }
+})
+
+export default async function RepairPage({ params }: RepairProps) {
+  const { slug } = await params
+  const { text, heading } = await fetchRepair(slug)
+  return <RepairContent slug={slug} text={text} heading={heading} />
+}
+
+export async function generateMetadata({ params }: RepairProps): Promise<Metadata> {
+  const { slug } = await params
+  const { heading, description, keywords } = await fetchRepair(slug)
+  return {
+    title: heading,
+    description: description && description !== heading
+      ? description
+      : `${heading}. Залиште номер телефону для зворотного дзвінка. Під час розмови назвіть модель кавоварки й опишіть несправність.`,
+    keywords,
+    alternates: { canonical: '/remont-pobutovyh-kavovarok/' + encodeURIComponent(slug) },
   }
 }
- 

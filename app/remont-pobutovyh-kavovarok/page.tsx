@@ -1,46 +1,19 @@
-import Image from 'next/image'
-import BrandList from './brandlist';
-import Join from '../components/Joinus';
-import prisma from '../db';
+import { notFound } from 'next/navigation'
+import prisma from '../db'
+import RepairContent from './repair-content'
 
+export const dynamic = 'force-dynamic'
 
-const fetchRepair = async () => {
-  const repair = await prisma.repairdevice.findFirst()  
-  return repair;
+const heading = 'Ремонт побутових кавоварок у Києві'
+
+export const metadata = {
+  title: heading + ' | Coffee-Boom Сервіс',
+  description: 'Оберіть марку побутової кавоварки, щоб дізнатися про ремонт у Києві. Діагностика, очищення від накипу та обслуговування автоматичних кавомашин.',
+  alternates: { canonical: '/remont-pobutovyh-kavovarok' },
 }
 
-
-
-export default async function ArticlePage() {
-
-  const repair =  await fetchRepair()
-  const text = repair?.text
-
-
-  if (typeof text === 'string' && text.length > 0) {
-
-  return (
-      <main className="relative flex flex-col justify-center bg-white overflow-hidden">
-      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 py-24">
-  
-      <div className="px-6 py-10 mx-auto">
-      <BrandList/>
-  
-  <div className="mt-10">
-   
-  <div className="px-4 lg:px-0 mt-12 text-gray-700 max-w-screen-lg mx-auto text-lg leading-relaxed">
-    <div dangerouslySetInnerHTML={{ __html: text}}/>
-  </div>
-  </div>
-  <Join/>
-    </div>
-  
-      </div>
-    </main>
-  );
-  } else {
-    return(
-      <>Not found</>
-    )
-  }
+export default async function RepairPage() {
+  const repair = await prisma.repairdevice.findFirst()
+  if (!repair?.text?.trim()) notFound()
+  return <RepairContent text={repair.text} heading={heading} />
 }

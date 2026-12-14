@@ -3,7 +3,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Ремонт професійних кавомашин у Києві | Coffee-Boom Сервіс',
-  description: 'Ремонт професійних кавомашин у Києві. Ремонт профессиональных кофемашин в Киеве.',
+  description: 'Діагностика, очищення й ремонт професійних кавомашин для кав’ярень та ресторанів Києва. Залиште заявку на зворотний дзвінок.',
+  alternates: { canonical: '/remont-profesynyh-kavomashyn' },
 }
 
 export default async function RepairPage() {
@@ -19,13 +20,11 @@ export default async function RepairPage() {
             <div className="mt-10">
 
               <div className="mb-4 md:mb-0 w-full max-w-screen-lg mx-auto relative">
-                <h2 className="text-4xl font-semibold text-gray-100 leading-tight bg-white">
-                  Ремонт професійних кавомашин у Києві
-                </h2>
+                <h1 className="text-4xl font-semibold text-slate-900 leading-tight bg-white">Ремонт професійних кавомашин у Києві</h1>
               </div>
 
               <div className="px-4 lg:px-0 mt-12 text-gray-700 max-w-screen-lg mx-auto text-lg leading-relaxed">
-                <h1>Забезпечте безперебійну роботу вашої кавоварки: ефективний ремонт від Coffee Boom Service!</h1>
+                <h2>Забезпечте безперебійну роботу вашої кавоварки: ефективний ремонт від Coffee Boom Service!</h2>
 
                 <p>Власники кавових бізнесів знають, наскільки важлива безперебійна робота професійної
                   кавоварки для задоволення потреб клієнтів у свіжому, ароматному еспресо та інших
