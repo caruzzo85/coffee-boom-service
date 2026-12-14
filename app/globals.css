@@ -142,7 +142,7 @@ html {
   background-size: cover;
   background-position: right center;
   display: flex;
-  align-content: end;
+  align-content: flex-end;
   flex-wrap: wrap;
   height: 700px;
   flex-direction: row-reverse;
@@ -154,7 +154,7 @@ html {
   background-size: cover;
   background-position: center;
   display: flex;
-  align-content: end;
+  align-content: flex-end;
   flex-wrap: wrap;
   height: 700px;
   flex-direction: row-reverse;

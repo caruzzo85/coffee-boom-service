@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+<defs>
+ <linearGradient id="brass"><stop stop-color="#b96539"/><stop offset=".23" stop-color="#ffd88b"/><stop offset=".58" stop-color="#eaa95b"/><stop offset=".87" stop-color="#b96035"/><stop offset="1" stop-color="#f6c373"/></linearGradient>
+ <g id="leaf"><path d="M0 0Q15-76 116-54Q80 13 0 0" fill="#287268"/><path d="M0 0L102-49M37-18l10-25m13 14 23 3" fill="none" stroke="#91b482" stroke-width="3"/></g>
+ <g id="fruit"><ellipse rx="18" ry="21" fill="#a52b23"/><ellipse cx="-3" cy="-4" rx="14" ry="16" fill="#df4931"/><ellipse cx="-8" cy="-10" rx="4" ry="6" fill="#ffb365"/></g>
+</defs>
+<path fill="#f3dcaf" d="M0 0h720v480H0z"/>
+<circle cx="238" cy="158" r="95" fill="#ee9847"/>
+<path fill="#a5ad7f" d="M0 231L133 130l59 60 97-95 145 148 140-136 146 84v212H0Z"/>
+<path fill="#507f69" d="M0 287l184-85 118 56 145-75 273 87v127H0Z"/>
+<path fill="#143f40" d="M0 336Q116 221 313 310T720 241V480H0Z"/>
+<path fill="#91402c" d="M0 395h720v85H0z"/>
+<path fill="#d1844f" d="M0 395h720v14H0z"/>
+<g stroke="#40261f" stroke-width="5">
+<path fill="url(#brass)" d="M420 371V151a104 104 0 0 1 208 0v220Z"/>
+<path d="M524 60V32" stroke-width="13"/><circle cx="524" cy="29" r="13" fill="#542f25"/>
+<path fill="#ffda91" d="M407 138h234v18H407zm0 206h234v24H407z"/>
+<circle cx="527" cy="211" r="45" fill="#663825"/><circle cx="527" cy="211" r="36" fill="#fff1d2"/>
+<path d="M527 211l19-22M527 180v7m-23 3 6 6m-13 15h7m46 0h7"/>
+<path fill="#432820" d="M310 377h337v34H310z"/>
+<path fill="#f2bc71" d="M440 176H317v85h89v-33h34Z"/>
+<path fill="url(#brass)" d="M308 148h88v111h-88z"/>
+<path fill="#f3bf73" d="M298 239h109v22H298zM340 261h24v22h-24z"/>
+<path d="M353 148L236 54" stroke-width="12"/><path d="M269 80l-72-55" stroke-linecap="round" stroke-width="27"/>
+<path d="M310 252l-109 16" stroke-width="16" stroke-linecap="round"/>
+</g>
+<path d="M352 283v48" stroke="#55261a" stroke-width="5"/>
+<path fill="none" stroke="#fff4d8" stroke-width="10" d="M393 327q55-14 3 27"/>
+<path fill="#fff4d8" d="M298 317h108q-6 55-54 55t-54-55"/>
+<ellipse cx="352" cy="317" rx="54" ry="9" fill="#fff4d8"/><ellipse cx="352" cy="318" rx="46" ry="6" fill="#aa542d"/>
+<ellipse cx="352" cy="371" rx="74" ry="7" fill="#fff4d8"/>
+<path d="M-15 468Q176 295 57 56" fill="none" stroke="#40261f" stroke-width="10"/>
+<use href="#leaf" transform="translate(76 108) rotate(-23)"/><use href="#leaf" transform="translate(91 167) rotate(148)"/>
+<use href="#leaf" transform="translate(101 207) rotate(4)"/><use href="#leaf" transform="translate(90 288) rotate(225)"/>
+<use href="#leaf" transform="translate(79 329) rotate(21) scale(1.3)"/><use href="#leaf" transform="translate(47 393) rotate(38) scale(1.55)"/>
+<use href="#fruit" x="85" y="130"/><use href="#fruit" x="114" y="151"/><use href="#fruit" x="75" y="182"/>
+<use href="#fruit" x="126" y="244"/><use href="#fruit" x="92" y="253"/><use href="#fruit" x="118" y="283"/>
+<use href="#fruit" x="58" y="336"/><use href="#fruit" x="89" y="357"/><use href="#fruit" x="44" y="372"/>
+</svg>

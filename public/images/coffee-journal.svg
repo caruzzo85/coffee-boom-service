@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+<defs>
+ <pattern id="tiles" width="60" height="60" patternUnits="userSpaceOnUse"><path fill="#15489b" d="M0 30 30 0l30 30-30 30Z"/><path fill="#3464ad" d="M21 30 30 21l9 9-9 9Z"/></pattern>
+ <g id="petal"><path d="M0-142Q-31-159 0-177Q31-159 0-142" fill="#204e94"/><circle cy="-161" r="5" fill="#fabc47"/></g>
+ <g id="row"><use href="#petal"/><use href="#petal" transform="rotate(15)"/><use href="#petal" transform="rotate(30)"/><use href="#petal" transform="rotate(45)"/></g>
+</defs>
+<path fill="#123779" d="M0 0h720v480H0z"/><path fill="url(#tiles)" d="M0 0h720v480H0z"/>
+<path fill="#efb740" d="M-50 415 570-20h170v520H0z"/>
+<g transform="translate(354 232) rotate(-23)">
+<circle cx="10" cy="28" r="194" fill="#291a31" opacity=".27"/>
+<circle r="192" fill="#fff5df" stroke="#fff" stroke-width="7"/>
+<use href="#row"/><use href="#row" transform="rotate(60)"/><use href="#row" transform="rotate(120)"/><use href="#row" transform="rotate(180)"/><use href="#row" transform="rotate(240)"/><use href="#row" transform="rotate(300)"/>
+<circle r="133" fill="#e1cba5" stroke="#1b4588" stroke-width="4"/>
+<circle cy="12" r="120" fill="#543327" opacity=".35"/>
+<path d="M96-24H164A24 24 0 0 1 164 24H96" fill="none" stroke="#fffcf1" stroke-width="22"/>
+<circle r="117" fill="#fffdf7"/><circle r="105" fill="#ae6133"/><circle cy="3" r="96" fill="#432219"/>
+<path d="M-86 10A87 87 0 0 1 58-65Q-54-109-86 10" fill="#e9a963"/>
+<g fill="#e6ac66"><circle cx="58" cy="60" r="6"/><circle cx="44" cy="68" r="3"/><circle cx="65" cy="48" r="3"/><circle cx="69" cy="58" r="2"/></g></g></svg>
