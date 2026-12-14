@@ -4,7 +4,7 @@ import {notFound} from 'next/navigation'
 import {indexUrl, site, posts} from '../posts'
 import styles from '../journal.module.css'
 
-type Props = {params: {slug: string}}
+type Props = {params: Promise<{slug: string}>}
 export const dynamicParams = false
 export function generateStaticParams() {
   return posts().map(({slug}) => ({slug}))
@@ -12,8 +12,8 @@ export function generateStaticParams() {
 function article(slug: string) {
   return posts().find(p => p.slug === slug) ?? notFound()
 }
-export function generateMetadata({params}: Props) {
-  const p = article(params.slug)
+export async function generateMetadata({params}: Props) {
+  const p = article((await params).slug)
   return {
     title: (p.seoTitle || p.title + ' — історії про каву') + ' | Coffee-Boom Сервіс',
     description: p.description,
@@ -22,8 +22,8 @@ export function generateMetadata({params}: Props) {
       url: p.url, locale: 'uk_UA', publishedTime: p.date}
   }
 }
-export default function Article({params}: Props) {
-  const p = article(params.slug)
+export default async function Article({params}: Props) {
+  const p = article((await params).slug)
   const related = posts().filter(item =>
     item.slug !== p.slug && (item.slug === p.related || item.related === p.slug)
   )

@@ -14,16 +14,9 @@ export type BrandProps = {
   image: string | null;
 }
 
-const brandList = await prisma.repairdevice.findMany({
-  skip: 1
-});
-
-
-
 export default async function BrandList() {
-
-  const referer = headers().get('referer');
-  console.log(referer?.substring(referer.lastIndexOf('/') + 1));
+  const referer = (await headers()).get('referer');
+  const brandList = await prisma.repairdevice.findMany({ skip: 1 });
 
   return (
     <div>
