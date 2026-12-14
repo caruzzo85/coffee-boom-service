@@ -3,7 +3,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Встановлення кавомашин у Києві | Coffee-Boom Сервіс',
-  description: 'Встановлення кавомашин у Києві. Установка кофемашин в Киеве.',
+  description: 'Встановлення автоматичних кавоварок у Києві. Дізнайтеся, як підготувати місце для кавомашини та які витратні матеріали потрібні для роботи.',
+  alternates: { canonical: '/vstanovlennia-avtomatychnyh-kavovarok' },
 }
 
 export default function ArticlePage() {
@@ -20,9 +21,7 @@ export default function ArticlePage() {
             <div className="mt-10">
 
               <div className="mb-4 md:mb-0 w-full max-w-screen-lg mx-auto relative">
-                <h2 className="text-4xl font-semibold text-gray-100 leading-tight bg-white">
-                  Встановлення кавомашин у Києві
-                </h2>
+                <h1 className="text-4xl font-semibold text-slate-900 leading-tight bg-white">Встановлення кавомашин у Києві</h1>
               </div>
 
 

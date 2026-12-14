@@ -35,10 +35,14 @@ const footer = () => {
   return (
     <footer
       className="bg-neutral-100 text-center text-neutral-600 dark:bg-neutral-600 dark:text-neutral-200 lg:text-left">
-      <div
-        className="flex items-center justify-center border-b-2 border-neutral-200 p-6 dark:border-neutral-500 lg:justify-between">
-
-      </div>
+      <nav aria-label="Послуги сервісного центру"
+        className="flex flex-wrap justify-center gap-x-6 gap-y-3 border-b-2 border-neutral-200 p-6 text-sm dark:border-neutral-500">
+        <Link className="hover:underline" href="/remont-pobutovyh-kavovarok">Ремонт побутових кавоварок</Link>
+        <Link className="hover:underline" href="/remont-profesynyh-kavomashyn">Ремонт професійних кавомашин</Link>
+        <Link className="hover:underline" href="/remont-vendingovyh-avtomativ">Ремонт вендингових автоматів</Link>
+        <Link className="hover:underline" href="/vstanovlennia-avtomatychnyh-kavovarok">Встановлення кавомашин</Link>
+        <Link className="hover:underline" href="/vstanovlennia-vendyngovyh-avtomativ">Встановлення вендингових автоматів</Link>
+      </nav>
 
       <div className="mx-6 py-10 text-center md:text-left">
         <div className="grid-1 grid gap-8 md:grid-cols-3">

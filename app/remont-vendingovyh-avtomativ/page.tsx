@@ -7,7 +7,8 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Ремонт кавових автоматів у Києві | Coffee-Boom Сервіс',
-  description: 'Ремонт кавових автоматів у Києві. Ремонт вендингових автоматов в Киеве',
+  description: 'Ремонт і профілактика вендингових автоматів у Києві. Дізнайтеся, як проходить діагностика кавового автомата, та залиште заявку на обслуговування.',
+  alternates: { canonical: '/remont-vendingovyh-avtomativ' },
 }
 
 
@@ -24,13 +25,11 @@ export default async function RepairVendingovyhAvtomativ() {
             <div className="mt-10">
 
               <div className="mb-4 md:mb-0 w-full max-w-screen-lg mx-auto relative">
-                <h2 className="text-4xl font-semibold text-gray-100 leading-tight bg-white">
-                  Ремонт кавових автоматів у Києві
-                </h2>
+                <h1 className="text-4xl font-semibold text-slate-900 leading-tight bg-white">Ремонт кавових автоматів у Києві</h1>
               </div>
 
               <div className="px-4 lg:px-0 mt-12 text-gray-700 max-w-screen-lg mx-auto text-lg leading-relaxed">
-                <h1>Миттєве відновлення роботи кавових автоматів з Coffee Boom Service</h1>
+                <h2>Миттєве відновлення роботи кавових автоматів з Coffee Boom Service</h2>
 
                 <p>Чи виникали колись у вас проблеми з кавовим автоматом у найбільш незручний момент?
                   Ми розуміємо, що кожна хвилина простою обладнання може коштувати вам клієнтів і

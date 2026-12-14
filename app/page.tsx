@@ -15,6 +15,11 @@ import Insta from './components/Insta/index';
 import Shop from './components/Shop';
 
 
+export const metadata = {
+  alternates: { canonical: '/' },
+  description: 'Ремонтуємо побутові кавоварки й професійні кавомашини в Києві. Встановлюємо та обслуговуємо вендингові автомати. Оберіть послугу й замовте дзвінок.',
+}
+
 export default function Home() {
   return (
     <main>

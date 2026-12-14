@@ -1,40 +1,27 @@
-import { headers } from 'next/headers'
-import prisma from '../db';
-import Image from 'next/image';
-import Link from 'next/link';
+import prisma from '../db'
+import Image from 'next/image'
+import Link from 'next/link'
 
-
-export type BrandProps = {
-  id: number;
-  slug: string | null;
-  title: string | null;
-  text: string | null;
-  keywords: string | null;
-  description: string | null;
-  image: string | null;
-}
-
-export default async function BrandList() {
-  const referer = (await headers()).get('referer');
-  const brandList = await prisma.repairdevice.findMany({ skip: 1 });
+export default async function BrandList({ currentSlug }: { currentSlug?: string }) {
+  const brands = await prisma.repairdevice.findMany({ skip: 1 })
 
   return (
-    <div>
+    <nav aria-label="Ремонт кавоварок за брендом">
       <ul className="flex flex-wrap items-center justify-center text-gray-900 dark:text-white">
-
-        {brandList.map((brand: BrandProps, id: number) => (
-          <li key={id} className="px-4 md:px-6">
-            {brand.slug === referer?.substring(referer.lastIndexOf('/') + 1).toString() ?
-              <Image src={`/images/brands/${brand.slug}.svg`} alt='' width={100} height={100} />
-              :
-              <Link href={process.env.NEXT_PUBLIC_HOST + `/remont-pobutovyh-kavovarok/${brand.slug}`}>
-                <Image src={`/images/brands/${brand.slug}.svg`} alt='' width={100} height={100} />
-              </Link>
-            }
-          </li>
-        ))}
-
+        {brands.map(({ id, slug, title }) => {
+          if (!slug) return null
+          const logo = (
+            <Image src={`/images/brands/${slug}.svg`} alt={title || slug} width={100} height={100} />
+          )
+          return (
+            <li key={id} className="px-4 md:px-6">
+              {slug === currentSlug
+                ? <span aria-current="page">{logo}</span>
+                : <Link href={`/remont-pobutovyh-kavovarok/${encodeURIComponent(slug)}`}>{logo}</Link>}
+            </li>
+          )
+        })}
       </ul>
-    </div>
-  );
+    </nav>
+  )
 }
