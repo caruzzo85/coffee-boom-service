@@ -24,6 +24,7 @@ const navigation: NavigationItem[] = [
     { name: 'Встановлення', href: '/#vstanovlennya-avtomativ', current: false },
     { name: 'Доставка', href: '/dostavka-kavy-ta-obladnannia', current: false },
     { name: 'Для кафе', href: '/dlia-kafe', current: false },
+    { name: 'Статті', href: '/statti', current: false },
     { name: 'Магазин', href: 'https://coffee-boom.com/', current: false },
 
 ]
@@ -52,22 +53,22 @@ const Navbar = () => {
                                         src="/images/logo/logo.png"
                                         width={60}
                                         height={60}
-                                        alt="Picture of the author" /></span>
+                                        alt="Coffee-Boom Сервіс — головна" /></span>
                             </Link>
 
                             {/* LINKS */}
 
                             <div className="hidden lg:flex items-center ">
-                                <div className="flex justify-end space-x-4">
+                                <div className="flex justify-end space-x-1 xl:space-x-3">
                                     {navigation.map((item) => (
                                         <Link
                                             key={item.name}
                                             href={item.href}
                                             className={classNames(
                                                 item.current ? 'bg-gray-900' : 'navlinks hover:text-black',
-                                                'px-3 py-4 rounded-md text-md font-normal'
+                                                'px-2 py-4 rounded-md text-md font-normal'
                                             )}
-                                            aria-current={item.href ? 'page' : undefined}
+                                            aria-current={pathname === item.href ? 'page' : undefined}
                                         >
                                             {item.name}
                                         </Link>

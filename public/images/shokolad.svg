@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+<defs>
+ <pattern id="cloth" width="42" height="42" patternUnits="userSpaceOnUse"><path fill="#913f32" d="M0 0h42v42H0z"/><path stroke="#b65c42" stroke-width="9" d="M0 20h42M20 0v42"/><path stroke="#d48960" d="M0 29h42M29 0v42"/></pattern>
+ <g id="square"><path fill="#54251d" d="M0 0h94v94H0z"/><path fill="#ae5940" d="M2 2h90L78 16H16L2 92z"/><path fill="#351711" d="M92 2v90H2l14-14h62z"/><rect x="14" y="14" width="66" height="66" rx="6" fill="#763522"/><path d="M21 21h49" stroke="#c37753" stroke-width="3"/><path d="M31 62Q27 35 62 32Q68 57 31 62M32 61l29-28" fill="none" stroke="#532015" stroke-width="3"/></g>
+ <g id="bean"><ellipse rx="23" ry="14" fill="#48231a"/><path d="M-21 0Q-8 -7 0 0T21 0" fill="none" stroke="#c4814f" stroke-width="3"/></g>
+</defs>
+<path fill="#edb863" d="M0 0h720v480H0z"/>
+<path fill="url(#cloth)" d="M0 0h430L256 480H0z"/>
+<g transform="translate(437 208)">
+ <circle cx="17" cy="24" r="181" fill="#b36737"/>
+ <circle r="181" fill="#ffefc9" stroke="#733d28" stroke-width="4"/>
+ <circle r="164" fill="none" stroke="#c66d3f" stroke-width="5"/>
+ <circle r="151" fill="none" stroke="#b36439" stroke-width="7" stroke-dasharray="3 13"/>
+ <circle cx="10" cy="14" r="123" fill="#dbb688"/>
+ <path d="M98 37Q211 65 133 119Q108 130 76 77" fill="none" stroke="#fffae7" stroke-width="26"/>
+ <circle r="125" fill="#fff9e6"/><circle r="110" fill="#ac582c"/><circle r="102" fill="#542418"/>
+ <path d="M-90 27A94 94 0 0 1 43-83Q-70-108-90 27" fill="#e89c53"/>
+ <g fill="#e6a862"><circle cx="-72" cy="-35" r="5"/><circle cx="-59" cy="-49" r="3"/><circle cx="-69" cy="-53" r="2"/><circle cx="68" cy="55" r="5"/><circle cx="74" cy="43" r="3"/></g>
+</g>
+<g transform="translate(40 101) rotate(-13 94 141)">
+ <path fill="#54251d" d="M5 10h188v282H5z"/>
+ <use href="#square"/><use href="#square" x="94"/><use href="#square" y="94"/><use href="#square" x="94" y="94"/><use href="#square" y="188"/><use href="#square" x="94" y="188"/>
+ <path fill="#fff1cd" d="M-8 197l61 20 52-14 40 14 49-26v140H-8z"/>
+ <path fill="#24584c" d="M-8 218l202 30v83H-8z"/>
+ <path stroke="#eeb970" stroke-width="5" d="M-8 236l202 30M-8 310h202"/>
+</g>
+<use href="#square" transform="translate(264 330) rotate(17) scale(.93)"/>
+<use href="#bean" transform="translate(410 418) rotate(-32)"/>
+<use href="#bean" transform="translate(456 440) rotate(16)"/>
+<use href="#bean" transform="translate(654 319) rotate(48)"/>
+<use href="#bean" transform="translate(641 365) rotate(-20)"/>
+</svg>

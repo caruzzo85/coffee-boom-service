@@ -1,33 +1,20 @@
 'use client';
 
 import { FC, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { sendEmail } from './sendEmail';
-import { validateHeaderValue } from 'http';
 
-export type FormData = {
-    name: string;
-    email: string;
-    phone: string;
-    message: string;
-};
+export type FormData = { name: string; phone: string };
 
 const Join: FC = () => {
+    const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<FormData>();
+    const [status, setStatus] = useState<string | null>(null);
 
-
-    const { control, register, handleSubmit, reset, formState } = useForm<FormData>();
-    const { errors, isDirty, isValid } = formState;
-    const [isPopupOpen, setIsPopupOpen] = useState(false); // Add state variable
-
-    function onSubmit(data: any) {
-
-        sendEmail(data);
-        setIsPopupOpen(true);
-        reset();
-        setTimeout(() => {
-            setIsPopupOpen(false);
-            errors
-        }, 50000);
+    async function onSubmit(data: FormData) {
+        setStatus(null);
+        const error = await sendEmail(data);
+        if (!error) reset();
+        setStatus(error || 'Дякуємо! Ми зв’яжемося з вами найближчим часом.');
     }
 
     return (
@@ -42,34 +29,18 @@ const Join: FC = () => {
                     </div>
 
 
-                    {isPopupOpen && (
-                        <div className="fixed right-0 bottom-0 bg-gold text-center py-2 rounded-full lg:px-2" id="form-sended">
-                            <div className="p-2 bg:indigo-800 items-center text-indigo-100 leading-none flex lg:inline-flex" role="alert">
-                                <span className="font-semibold mr-2 text-left flex-auto">Дякуємо! Ми звяжимось з вами найближчим часом</span>
-
-                                <button onClick={() => setIsPopupOpen(false)}> &#10006;</button>
-                            </div>
-                        </div>
-                    )}
-
-                    {isPopupOpen}
-
-                    {errors.email && (
-                        <div className="invalid-feedback">Please enter a valid email.</div>
-                    )}
-                    <form onSubmit={handleSubmit(onSubmit)}>
+                    <form onSubmit={handleSubmit(onSubmit)} onChange={() => setStatus(null)}>
                         <div className="mx-auto max-w-4xl pt-5">
                             <div className="sm:flex items-center mx-5 p-5 sm:p-0 rounded-xl justify-between bg-lightgrey sm:rounded-full">
                                 <div>
                                     <input
-                                        type="name"
+                                        type="text" aria-label="Ім’я" readOnly={isSubmitting}
                                         className="my-4 py-4 sm:pl-6 lg:text-xl text-black sm:rounded-full bg-lightgrey pl-1 focus:outline-none bg-emailbg focus:text-black"
                                         placeholder="Ім&apos;я"
                                         maxLength={32}
                                         autoComplete="off"
                                         {...register('name', {
-                                            required: { value: true, message: 'Введіть будь-ласка коректне імя' },
-                                            validate: {}
+                                            validate: value => !!value.trim() || 'Введіть ім’я.'
                                         })} />
 
                                 </div>
@@ -77,24 +48,26 @@ const Join: FC = () => {
 
                                     <input
 
-                                        type="tel"
+                                        type="tel" aria-label="Телефон" maxLength={32} readOnly={isSubmitting}
                                         className={`${errors.phone ? "border-b border-red " : ""} my-4 py-4 sm:pl-6 lg:text-xl text-black bg-lightgrey focus:outline-none bg-emailbg focus:text-black`}
                                         placeholder="* Телефон"
                                         autoComplete="off"
                                         {...register('phone', {
-                                            required: { value: true, message: 'Введіть будь-ласка коректний номер телефону. Наприклад: 0441234567' },
-                                            validate: {}
+                                            validate: value => (/^\+?[0-9 ()-]+$/.test(value.trim()) &&
+                                                /^\d{7,15}$/.test(value.replace(/\D/g, ''))) ||
+                                                'Введіть номер телефону, наприклад +380 67 123 45 67.'
                                         })} />
 
                                 </div>
                                 <div className="sm:mr-3">
-                                    <button disabled={!isDirty || !isValid} type="submit" className="px-4 py-5 text-xl text-white font-semibold text-center rounded-xl sm:rounded-full bg-green hover:bg-darkgreen whitespace-nowrap md:text-md">
-                                        Зателефонуйте мені
+                                    <button disabled={isSubmitting} type="submit" className="px-4 py-5 text-xl text-white font-semibold text-center rounded-xl sm:rounded-full bg-green hover:bg-darkgreen whitespace-nowrap md:text-md">
+                                        {isSubmitting ? 'Надсилаємо…' : 'Зателефонуйте мені'}
                                     </button>
                                 </div>
                             </div>
-                            {errors.phone?.types?.pattern === 'required' && (<p>Phone number only</p>)}
-                            {errors.name?.message || errors.phone?.message}
+                            <p className="mt-3 text-center text-black" role="status">
+                                {errors.name?.message || errors.phone?.message || status}
+                            </p>
                         </div>
                     </form>
 

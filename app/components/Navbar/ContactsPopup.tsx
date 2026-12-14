@@ -4,7 +4,7 @@ import { Fragment, useState } from "react";
 import { Dialog, Transition } from '@headlessui/react';
 import MailToLink from "../MailToLink";
 import PhoneToLink from "../PhoneToLink";
-import { Controller, useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { sendEmail } from '../Joinus/sendEmail';
 
 
@@ -16,37 +16,25 @@ export type FormData = {
 
 const ContactsPopup = ({btnName}: any) => {
 
-    let [isOpen, setIsOpen] = useState(false)
-    const { control, register, handleSubmit, reset, formState } = useForm<FormData>();
-    const {errors} = formState;
+    const [isOpen, setIsOpen] = useState(false)
+    const { register, handleSubmit, reset, formState: {errors, isSubmitting} } = useForm<FormData>();
+    const [status, setStatus] = useState<string | null>(null);
 
-
-    const [inputValues, setInputValues] = useState({
-        input1: '',
-        input2: '',
-        input3: ''
-    });
-
-    function onSubmit(data: any) {
-        
-      sendEmail(data);
-      reset();
-      setTimeout(() => {
-          errors
-      }, 5000);
-      closeModal();
-  }
-
+    async function onSubmit(data: FormData) {
+        setStatus(null);
+        const error = await sendEmail(data);
+        if (!error) reset();
+        setStatus(error || 'Дякуємо! Повідомлення надіслано.');
+    }
 
     const closeModal = () => {
-        setIsOpen(false)
+        if (!isSubmitting) setIsOpen(false)
     }
 
     const openModal = () => {
+        setStatus(null)
         setIsOpen(true)
     }
-
-
 
     return(
 <>
@@ -108,16 +96,16 @@ const ContactsPopup = ({btnName}: any) => {
 
                                     <div className="flex flex-wrap">
       <div className="mb-12 w-full shrink-0 grow-0 basis-auto md:px-3 lg:mb-0 lg:w-5/12 lg:px-6">
-        <form onSubmit={handleSubmit(onSubmit)}>
+        <form onSubmit={handleSubmit(onSubmit)} onChange={() => setStatus(null)}>
           <div className="relative mb-6" data-te-input-wrapper-init>
-            <input type="text"
-              className="peer block min-h-[auto] w-full rounded border-0 bg-transparent py-[0.32rem] px-3 leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 peer-focus:text-primary data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none dark:text-neutral-200 dark:placeholder:text-neutral-200 dark:peer-focus:text-primary [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
+            <input type="text" readOnly={isSubmitting}
+              className="peer block min-h-[auto] w-full rounded border-0 bg-transparent py-[0.32rem] px-3 leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 peer-focus:text-primary data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none text-black placeholder:text-neutral-600 dark:peer-focus:text-primary [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
               id="exampleInput90"
               placeholder="Ім&apos;я"
                                         maxLength={32}
                                         autoComplete="off"
                                         {...register('name', {
-                                            required: {value: true, message: 'Введіть будь-ласка коректне імя'},
+                                            required: {value: true, message: 'Введіть ім’я.'},
                                             validate: {}
                                              })}/>
             <label
@@ -126,36 +114,39 @@ const ContactsPopup = ({btnName}: any) => {
             </label>
           </div>
           <div className="relative mb-6" data-te-input-wrapper-init>
-            <input type="email"
-              className="peer block min-h-[auto] w-full rounded border-0 bg-transparent py-[0.32rem] px-3 leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 peer-focus:text-primary data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none dark:text-neutral-200 dark:placeholder:text-neutral-200 dark:peer-focus:text-primary [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
-              id="exampleInput91" placeholder="Email address" 
-                                        maxLength={32}
+            <input type="email" readOnly={isSubmitting}
+              className="peer block min-h-[auto] w-full rounded border-0 bg-transparent py-[0.32rem] px-3 leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 peer-focus:text-primary data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none text-black placeholder:text-neutral-600 dark:peer-focus:text-primary [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
+              id="exampleInput91" placeholder="Електронна пошта"
+                                        maxLength={254}
                                         autoComplete="off"
                                         {...register('email', {
-                                            required: {value: true, message: 'Введіть будь-ласка коректний email'},
+                                            required: {value: true, message: 'Введіть електронну адресу.'},
                                             validate: {}
                                              })}/>
             <label
               className="pointer-events-none absolute top-0 left-3 mb-0 max-w-[90%] origin-[0_0] truncate pt-[0.37rem] leading-[1.6] text-neutral-500 transition-all duration-200 ease-out peer-focus:-translate-y-[0.9rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-data-[te-input-state-active]:-translate-y-[0.9rem] peer-data-[te-input-state-active]:scale-[0.8] motion-reduce:transition-none dark:text-neutral-200 dark:peer-focus:text-primary"
-              htmlFor="exampleInput91">Email адресса
+              htmlFor="exampleInput91">Електронна пошта
             </label>
           </div>
           <div className="relative mb-6" data-te-input-wrapper-init>
-            <textarea
-              className="peer block min-h-[auto] w-full rounded border-0 bg-transparent py-[0.32rem] px-3 leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none dark:text-neutral-200 dark:placeholder:text-neutral-200 [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
+            <textarea readOnly={isSubmitting} maxLength={4000}
+              className="peer block min-h-[auto] w-full rounded border-0 bg-transparent py-[0.32rem] px-3 leading-[1.6] outline-none transition-all duration-200 ease-linear focus:placeholder:opacity-100 data-[te-input-state-active]:placeholder:opacity-100 motion-reduce:transition-none text-black placeholder:text-neutral-600 [&:not([data-te-input-placeholder-active])]:placeholder:opacity-0"
               id="exampleFormControlTextarea1" rows={3} placeholder="Введіть повідомлення"
               autoComplete="off"
               {...register('message', {
-                  required: {value: true, message: 'Введіть будь-ласка коректне повідомлення'},
+                  required: {value: true, message: 'Введіть повідомлення.'},
                   validate: {}
                    })}></textarea>
             <label htmlFor="exampleFormControlTextarea1"
               className="pointer-events-none absolute top-0 left-3 mb-0 max-w-[90%] origin-[0_0] truncate pt-[0.37rem] leading-[1.6] text-neutral-500 transition-all duration-200 ease-out peer-focus:-translate-y-[0.9rem] peer-focus:scale-[0.8] peer-focus:text-primary peer-data-[te-input-state-active]:-translate-y-[0.9rem] peer-data-[te-input-state-active]:scale-[0.8] motion-reduce:transition-none dark:text-neutral-200 dark:peer-focus:text-primary">Повідомлення</label>
           </div>
-          <button type="submit" data-te-ripple-init data-te-ripple-color="light"
+          <button disabled={isSubmitting} type="submit" data-te-ripple-init data-te-ripple-color="light"
             className="px-4 py-5 text-xl text-white font-semibold text-center rounded-xl sm:rounded-full bg-green hover:bg-darkgreen whitespace-nowrap md:text-md">
-            Надіслати
+            {isSubmitting ? 'Надсилаємо…' : 'Надіслати'}
           </button>
+          <p className="mt-3 text-black" role="status">
+            {errors.name?.message || errors.email?.message || errors.message?.message || status}
+          </p>
         </form>
       </div>
       <div className="w-full shrink-0 grow-0 basis-auto lg:w-7/12">

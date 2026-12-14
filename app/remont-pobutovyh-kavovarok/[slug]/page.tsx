@@ -5,9 +5,7 @@ import type { Metadata, ResolvingMetadata } from 'next'
 import Join from '@/app/components/Joinus';
 
 interface RepairProps {
-  params: {
-    slug: string;
-  }
+  params: Promise<{ slug: string }>;
 }
 
 const fetchRepair = async (slugText: string) => {
@@ -22,7 +20,7 @@ const fetchRepair = async (slugText: string) => {
 
 export default async function RepairPage({params}: RepairProps) {
 
-  const repair =  await fetchRepair(params.slug)
+  const repair = await fetchRepair((await params).slug)
   const text = repair?.text
 
 
@@ -63,7 +61,7 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   // read route params
-  const repair =  await fetchRepair(params.slug)
+  const repair = await fetchRepair((await params).slug)
   
  
  
