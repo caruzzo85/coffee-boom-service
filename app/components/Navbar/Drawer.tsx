@@ -12,7 +12,7 @@ interface DrawerProps {
 const Drawer = ({ children, isOpen, setIsOpen }: DrawerProps) => {
 
     return (
-        <main
+        <div inert={!isOpen}
             className={
                 " fixed overflow-hidden z-10 bg-gray-900 bg-opacity-25 inset-0 transform ease-in-out " +
                 (isOpen
@@ -36,9 +36,9 @@ const Drawer = ({ children, isOpen, setIsOpen }: DrawerProps) => {
                             </Link>
                         </div>
 
-                        <XMarkIcon className="block h-6 w-6" onClick={() => {
-                            setIsOpen(false);
-                        }} />
+                        <button type="button" aria-label="Закрити меню" className="p-2" onClick={() => setIsOpen(false)}>
+                            <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
+                        </button>
                     </header>
                     <div onClick={() => {
                         setIsOpen(false);
@@ -51,7 +51,7 @@ const Drawer = ({ children, isOpen, setIsOpen }: DrawerProps) => {
                     setIsOpen(false);
                 }}
             ></section>
-        </main>
+        </div>
     );
 }
 

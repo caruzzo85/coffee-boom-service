@@ -1,0 +1,70 @@
+/* All slides share one grid cell. The tallest caption reserves space before hydration. */
+.stage {
+  display: grid;
+  overflow: hidden;
+  padding: clamp(1rem, 4vw, 4rem) 0;
+  touch-action: pan-y pinch-zoom;
+}
+.slide {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.slide[aria-hidden="true"] {
+  opacity: 0;
+  transform: translateX(5%);
+  pointer-events: none;
+}
+.content {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+.picture {
+  width: min(100%, 800px);
+  aspect-ratio: 4 / 3;
+  margin: auto;
+}
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 1150px) {
+  .content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #241a24;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.6rem;
+  border-radius: 50%;
+}
+.controls button:hover { background-color: #f5f6fa; }
+.controls button:focus-visible { outline: 2px solid #147b13; }
+.controls .pause { font-size: 1rem; }
+.dot::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #747474;
+}
+.dot[aria-pressed="true"]::before { background: #147b13; transform: scale(1.5); }
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+  .controls .pause { display: none; }
+}

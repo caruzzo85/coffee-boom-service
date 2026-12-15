@@ -5,7 +5,7 @@ import { ChevronUpIcon } from '@heroicons/react/20/solid'
 const FAQ = () => {
     return (
         <div id="faq-section" className='mx-auto max-w-7xl py-24 lg:px-8 bg-darkgreen rounded-2xl my-16'>
-            <h3 className='text-xl font-normal text-white text-center mb-6'>Питання / Відповіді</h3>
+            <p className='text-xl font-normal text-white text-center mb-6'>Питання / Відповіді</p>
             <h2 className='text-4xl lg:text-6xl font-semibold text-center text-white'>Питання, що ставлять найчастіше</h2>
             <div className="w-full px-4 pt-16">
                 <div className="mx-auto w-full max-w-5xl rounded-2xl bg-white py-8 px-6 mb-5">

@@ -1,46 +1,31 @@
-// slide.tsx
-import Image from "next/image";
-import Link from "next/link";
+import Image from 'next/image'
+import Link from 'next/link'
+import styles from './banner.module.css'
 
-interface SlideProps {
-  buttonFirstText: string;
-  buttonSecondText: string;
-  title: string;
-  imageSrc: string;
-  link: string;
+type SlideProps = {
+  title: string
+  imageSrc: string
+  height: number
+  link: string
+  first: boolean
+  active: boolean
 }
 
-const Slide = ({ buttonFirstText, buttonSecondText, title, imageSrc, link }: SlideProps) => {
+export default function Slide({ title, imageSrc, height, link, first, active }: SlideProps) {
   return (
-    <>
-      <div className="grid grid-cols-1 lg:grid-cols-2 my-16">
-        <div className="grid justify-items-center mx-auto">
-          <div className="py-3 text-center lg:text-start">
-            {/*
-            <button className="text-blue bg-lightblue hover:shadow-xl text-sm md:text-lg font-bold px-6 py-1 rounded-3xl tracking-wider hover:text-white hover:bg-black">
-              {buttonFirstText}
-            </button>
-             */}
-          </div>
-          <div className="py-3 text-center lg:text-start max-w-2xl">
-            <h2 className="text-4xl sm:text-65xl font-bold text-darkpurple text-center">
-              {title}
-            </h2>
-          </div>
-          <div className="my-7 text-center lg:text-start">
-            <Link href={link as string} className="btn text-sm md:text-xl font-semibold hover:shadow-xl bg-green text-white py-3 px-6 md:py-5 md:px-14 rounded-full hover:bg-darkgreen">
-              {buttonSecondText}
-            </Link>
-          </div>
-        </div>
-        <div className="mx-auto">
-          <Image src={imageSrc} alt="hero-image" width={800} height={642} />
-        </div>
+    <div className={styles.content}>
+      <div className="text-center px-4 py-6">
+        <p className="text-4xl sm:text-65xl font-bold text-darkpurple">{title}</p>
+        <Link href={link} tabIndex={active ? 0 : -1} aria-label={`Подробиці — ${title}`}
+          className="inline-block mt-7 text-sm md:text-xl font-semibold hover:shadow-xl bg-darkgreen text-white py-3 px-6 md:py-5 md:px-14 rounded-full hover:bg-[#105e10]">
+          Подробиці
+        </Link>
       </div>
-    </>
-  );
-};
-
-export default Slide;
-
-
+      <div className={styles.picture}>
+        <Image src={imageSrc} alt="" width={800} height={height}
+          sizes="(min-width: 1600px) 800px, (min-width: 1150px) 50vw, (min-width: 800px) 800px, 100vw"
+          loading={first ? 'eager' : 'lazy'} fetchPriority={first ? 'high' : 'low'} />
+      </div>
+    </div>
+  )
+}
