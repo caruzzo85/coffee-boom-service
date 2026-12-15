@@ -84,7 +84,10 @@ const Navbar = () => {
                             {/* DRAWER ICON */}
 
                             <div className='block lg:hidden'>
-                                <Bars3Icon className="block h-6 w-6" aria-hidden="true" onClick={() => setIsOpen(true)} />
+                                <button type="button" className="p-2" aria-label="Відкрити меню"
+                                    aria-expanded={isOpen} onClick={() => setIsOpen(true)}>
+                                    <Bars3Icon className="block h-6 w-6" aria-hidden="true" />
+                                </button>
                             </div>
 
                             {/* DRAWER LINKS DATA */}

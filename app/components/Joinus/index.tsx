@@ -24,7 +24,7 @@ const Join: FC = () => {
                 <div className='mx-auto max-w-3xl lg:max-w-7xl sm:py-4 lg:px-8'>
 
                     <div className="text-center">
-                        <h3 className="text-4xl sm:text-6xl font-bold my-6 leading-10">Отримати консультацію</h3>
+                        <h2 className="text-4xl sm:text-6xl font-bold my-6 leading-10">Отримати консультацію</h2>
                         <p className="text-lightblack text-base font-normal">Якщо у вас є запитання, залишіть будь ласка ім&apos;я та номер телефону, аби наш менеджер зв&apos;язався з Вами</p>
                     </div>
 
@@ -60,7 +60,7 @@ const Join: FC = () => {
 
                                 </div>
                                 <div className="sm:mr-3">
-                                    <button disabled={isSubmitting} type="submit" className="px-4 py-5 text-xl text-white font-semibold text-center rounded-xl sm:rounded-full bg-green hover:bg-darkgreen whitespace-nowrap md:text-md">
+                                    <button disabled={isSubmitting} type="submit" className="px-4 py-5 text-xl text-white font-semibold text-center rounded-xl sm:rounded-full bg-darkgreen hover:bg-[#105e10] whitespace-nowrap md:text-md">
                                         {isSubmitting ? 'Надсилаємо…' : 'Зателефонуйте мені'}
                                     </button>
                                 </div>

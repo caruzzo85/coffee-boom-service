@@ -5,7 +5,8 @@ const WhatsappButton = () => {
     <div className="fixed right-6 bottom-6 z-50">
   <a 
     href="https://wa.me/+380955819485" 
-    target="_blank" 
+    target="_blank"
+    aria-label="Написати Coffee-Boom у WhatsApp"
     rel="noopener noreferrer"
     className="flex items-center justify-center w-14 h-14 bg-[#25D366] rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 hover:bg-[#20b858] active:scale-95"
   >
